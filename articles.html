@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cosmic Stories & Articles | IISER Bhopal Astronomy Club</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Cosmic Stories & Astrophotography Articles written by student members of the IISER Bhopal Astronomy Club (IBAC). Covering astrophysics, machine learning, space missions, solar physics, and celestial lore.">
+
+    <link rel="icon" type="image/png" href="images/ibac.png">
+  <link rel="shortcut icon" href="images/ibac.png">
+  <link rel="apple-touch-icon" href="images/ibac.png">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="cosmic-background.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500..900&family=Saira:ital,wght@0,300..800;1,400..700&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="typography.css">
+
+  <style>
+    :root {
+      --primary-blue: #ffffff;
+      --accent-cyan: #cfc6f7;
+      --royal-blue: #ffffff;
+      --gold-warm: #cfc6f7;
+      --deep-navy: #000000;
+      --midnight-blue: #020307;
+      --card-bg: rgba(10, 12, 18, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-dark: #faf9fd;
+      --text-muted: #a7a3c4;
+      --footer-bg: #000000;
+      --radius-card: 16px;
+      --transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background: #000000;
+    }
+
+    body {
+      font-family: 'Saira', sans-serif;
+      background: #000000;
+      color: #d9d6ea;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(4, 7, 14, 0.94) 100%), url('images/earth_header.jpg') center 60% / cover no-repeat;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: contain;
+      transition: var(--transition);
+    }
+
+    .brand-logo:hover .brand-logo-img {
+      transform: scale(1.06);
+    }
+
+    .brand-logo i {
+      font-size: 1.8rem;
+      color: #ffffff;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', 'Saira', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--gold-warm);
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: #a7a3c4;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: 'Saira', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #d9d6ea;
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-warm);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Subpage Breadcrumb Bar */
+    .subpage-breadcrumb-bar {
+      max-width: 1320px;
+      margin: 25px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Orbitron', 'Saira', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .subpage-breadcrumb-bar a {
+      color: #a7a3c4;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .subpage-breadcrumb-bar a:hover {
+      color: var(--gold-warm);
+    }
+
+    .subpage-breadcrumb-bar .sep {
+      color: #67637f;
+    }
+
+    .subpage-breadcrumb-bar .current {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .contain {
+      position: relative;
+      padding: 60px 20px 45px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
+    }
+
+    .contain_header {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--gold-warm);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Saira', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: #ffffff;
+    }
+
+    .club-slogan {
+      font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', serif;
+      font-size: 2.2rem;
+      color: var(--gold-warm);
+      text-shadow: 0 0 16px rgba(252, 211, 77, 0.45);
+      margin: 10px 0 20px;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .hero-description {
+      font-family: 'Saira', sans-serif;
+      font-size: 1.12rem;
+      color: #d9d6ea;
+      max-width: 800px;
+      margin: 0 auto 25px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    /* Controls & Filter */
+    .controls-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .article-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .article-filter-btn {
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 30px;
+      color: #a7a3c4;
+      font-family: 'Saira', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .article-filter-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .article-filter-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 18px 10px 40px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: 'Saira', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-warm);
+      box-shadow: 0 0 12px rgba(207, 198, 247, 0.25);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-warm);
+      font-size: 0.9rem;
+    }
+
+    /* Articles Grid */
+    .content-section {
+      padding: 50px 20px 80px;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+
+    .article-card {
+      background: rgba(10, 12, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-card);
+      padding: 30px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .article-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-warm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 3px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .article-card h3 {
+      font-family: 'Saira', sans-serif;
+      font-size: 1.3rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #a9a3d6;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .article-meta i {
+      color: var(--accent-cyan);
+    }
+
+    .article-desc {
+      font-size: 0.94rem;
+      color: #b6b2d4;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .article-read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .article-read-btn:hover {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    /* Submit Section */
+    .article-submit-box {
+      margin-top: 60px;
+      background: linear-gradient(135deg, rgba(169, 158, 230, 0.16), rgba(207, 198, 247, 0.12));
+      border: 1px dashed var(--accent-cyan);
+      border-radius: var(--radius-card);
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .article-submit-box h3 {
+      font-family: 'Saira', sans-serif;
+      font-size: 1.7rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .article-submit-box p {
+      color: #c9dbf7;
+      max-width: 750px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .btn-cta {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: 'Saira', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #a99ee6 0%, #cfc6f7 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(207, 198, 247, 0.35);
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(207, 198, 247, 0.55);
+      color: #ffffff;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--footer-bg);
+      color: #ffffff;
+      padding: 70px 20px 25px;
+      border-top: 1px solid rgba(207, 198, 247, 0.2);
+    }
+
+    .inner-footer {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-heading {
+      font-family: 'Orbitron', 'Saira', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: var(--accent-cyan);
+    }
+
+    .footer-about-text {
+      color: #aaa6c6;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links-list a {
+      color: #aaa6c6;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links-list a:hover {
+      color: var(--accent-cyan);
+      transform: translateX(4px);
+    }
+
+    .footer-address {
+      color: #b0acd0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .footer-social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .footer-social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-social-btn:hover {
+      background: var(--accent-cyan);
+      color: #07060c;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      max-width: 1350px;
+      margin: 0 auto;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      color: #9d99bb;
+      font-size: 0.88rem;
+    }
+
+    .scroll-top-btn {
+      background: rgba(207, 198, 247, 0.15);
+      border: 1px solid rgba(207, 198, 247, 0.3);
+      color: var(--accent-cyan);
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--accent-cyan);
+      color: #07060c;
+    }
+
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 2.6rem;
+      }
+      .club-slogan {
+        font-size: 1.8rem;
+      }
+      .inner-footer {
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(7, 6, 12, 0.98);
+        flex-direction: column;
+        padding: 40px 20px;
+        gap: 18px;
+        transition: 0.35s ease;
+      }
+      .nav-menu.show {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .club-slogan {
+        font-size: 1.4rem;
+      }
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+      .inner-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html#top" class="brand-logo">
+        <img src="images/ibac.png" alt="IBAC Logo" class="brand-logo-img">
+        <div class="brand-title-wrap">
+          <span class="brand-title">IBAC <span>IISERB</span></span>
+          <span class="brand-subtitle">IISER Bhopal Astronomy Club</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html#top" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="ibarg.html" class="nav-link">IBARG</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="index.html#resources" class="nav-link active">Resources</a></li>
+        <li><a href="index.html#events" class="nav-link">Events</a></li>
+        <li><a href="index.html#team" class="nav-link">Team</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subpage Breadcrumb Bar -->
+  <div class="subpage-breadcrumb-bar">
+    <a href="resources.html"><i class="fa-solid fa-arrow-left"></i> Resources Hub</a>
+    <span class="sep">/</span>
+    <span class="current">Articles & Cosmic Stories</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="contain">
+    <div class="contain_header">
+      <h1 class="hero-title">
+        Astrophysics <span>Articles</span>
+      </h1>
+      <div class="club-slogan">|| नासदीये स्थितो मनः ||</div>
+      <p class="hero-description">
+        Explore student research writeups, cosmic narratives, space mission engineering reviews, and astrophysics tutorials
+        penned by the members of the IISER Bhopal Astronomy Club.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Articles Section -->
+  <section class="content-section">
+    <div class="container">
+      <!-- Search & Filters -->
+      <div class="controls-wrap">
+        <div class="article-filter-bar">
+          <button class="article-filter-btn active" data-filter="all">All Articles</button>
+          <button class="article-filter-btn" data-filter="astrophysics">Astrophysics</button>
+          <button class="article-filter-btn" data-filter="computational">AI & Data</button>
+          <button class="article-filter-btn" data-filter="missions">Missions & Telescopes</button>
+          <button class="article-filter-btn" data-filter="planetary">Solar & Planetary</button>
+          <button class="article-filter-btn" data-filter="culture">Culture & Lore</button>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="articleSearch" placeholder="Search articles or authors...">
+        </div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div class="articles-grid" id="articlesGrid">
+
+        <div class="article-card" data-category="computational">
+          <div>
+            <span class="article-badge">AI & Astronomy</span>
+            <h3>Machine Learning in Astronomy</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Niharika Shrivastava · BS-MS 2021</div>
+            <div class="article-desc">How supervised learning (SVMs, decision trees, random forests and neural networks) helps astronomers classify objects in huge datasets, and where it struggles.</div>
+          </div>
+          <a href="articles/machine-learning-in-astronomy.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Rocketry</span>
+            <h3>Riding on Fire</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Mohit Mahapatra · BS-MS 2022</div>
+            <div class="article-desc">How rockets work: Newton's laws, the Tsiolkovsky rocket equation, specific impulse, and the trade-off between high thrust and high efficiency.</div>
+          </div>
+          <a href="articles/riding-on-fire.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Stellar Physics</span>
+            <h3>Variable Stars</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Mudit Parakh · BS-MS 2023</div>
+            <div class="article-desc">A tour of variable stars: pulsating Cepheids, eruptive novae and supernovae, eclipsing binaries and rotating variables.</div>
+          </div>
+          <a href="articles/variable-stars.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Galactic Morphology</span>
+            <h3>Hubble Sequence of Galaxy Classification</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Vedant Girnare · BS-MS 2022</div>
+            <div class="article-desc">The Hubble tuning fork: ellipticals, lenticulars, spirals, barred spirals and irregulars, and how colour and star formation change along the sequence.</div>
+          </div>
+          <a href="articles/hubble-sequence-of-galaxy-classification.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Orbital Mechanics</span>
+            <h3>Charting the Heavens</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Mohit Mahapatra · BS 2022</div>
+            <div class="article-desc">A starfarer's guide to the six Keplerian orbital elements, with Pluto's orbit as the worked example.</div>
+          </div>
+          <a href="articles/charting-the-heavens.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="computational">
+          <div>
+            <span class="article-badge">Data Science</span>
+            <h3>Data Calibration in Optical Telescopes</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Goutham Vinjamuri · BS-MS 2021</div>
+            <div class="article-desc">How raw CCD images are cleaned: shutters and CCDs, bias, dark and flat frames, and why astronomers median stack their calibration frames.</div>
+          </div>
+          <a href="articles/data-calibration-in-optical-telescopes.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Particle Astrophysics</span>
+            <h3>Neutrinos: Here, There and Everywhere</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Samyak Parashar · BS-MS 2021</div>
+            <div class="article-desc">Pauli's idea, the first detection, the Homestake experiment and the solar neutrino puzzle, neutrino oscillations, and what neutrinos tell us about supernovae and antimatter.</div>
+          </div>
+          <a href="articles/neutrinos-here-there-and-everywhere.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Radio Astronomy</span>
+            <h3>Radio Galaxies: Fantastic Bursts & How to Find Them</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Devang Somawanshi · BS-MS 2020</div>
+            <div class="article-desc">How radio galaxies were discovered, from Jansky and Reber to Ryle and Bolton, and how interferometers and aperture synthesis resolve them.</div>
+          </div>
+          <a href="articles/radio-galaxies-part-1.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Astrobiology</span>
+            <h3>CONTACT: Prerequisites to Astrobiology</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Ranjan Bassi & Anushka Khobragade</div>
+            <div class="article-desc">Extremophiles and the limits of life: tardigrades, life without sunlight, and the six research topics of astrobiology.</div>
+          </div>
+          <a href="articles/contact-part-1-prerequisites.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Interstellar Objects</span>
+            <h3>A Visitor From Outer Space: 'Oumuamua</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Ayush Pandey · BS-MS 2020</div>
+            <div class="article-desc">The first confirmed interstellar visitor: its cigar shape, its unexplained acceleration, and theories from outgassing to an alien light sail.</div>
+          </div>
+          <a href="articles/oumuamua.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Space Exploration</span>
+            <h3>Artemis Mission: Deep Space Exploration System</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Himadri Sonowal · BS-MS 2020</div>
+            <div class="article-desc">The four systems behind Artemis: the SLS rocket, the Orion spacecraft, Exploration Ground Systems and the Human Landing System.</div>
+          </div>
+          <a href="articles/artemis-deep-space-exploration-system.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Cosmology</span>
+            <h3>A Leap Out of the Galaxy</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Muhammed Roshan · BS-MS 2020</div>
+            <div class="article-desc">Where most of the Universe's ordinary matter hides: the thin gas between galaxies, galactic filaments and cosmic voids.</div>
+          </div>
+          <a href="articles/a-leap-out-of-the-galaxy.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Solar Physics</span>
+            <h3>Basics of Solar Physics: Part II</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Hardik Kuralkar · BS-MS 2020</div>
+            <div class="article-desc">The 11-year solar cycle, theories of sunspots, the standard solar model, and the solar neutrino puzzle.</div>
+          </div>
+          <a href="articles/basics-of-solar-physics-part-2.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Solar Physics</span>
+            <h3>Basics of Solar Physics: Part I</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Hardik Kuralkar · BS-MS 2020</div>
+            <div class="article-desc">A tour of the Sun's atmosphere: the photosphere, chromosphere and corona, granulation, faculae and the types of solar prominence.</div>
+          </div>
+          <a href="articles/basics-of-solar-physics-part-1.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Robotics & Exploration</span>
+            <h3>Engineering the Perseverance Mars Rover</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Aayush Verma · BS-MS 2020</div>
+            <div class="article-desc">The engineering behind NASA's Mars 2020 mission: redesigned wheels, the RTG power source, the MOXIE oxygen experiment, sample caching and the Ingenuity helicopter.</div>
+          </div>
+          <a href="articles/perseverance-rover-engineering.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Space Exploration</span>
+            <h3>Artemis Mission: Humans to the Moon Again</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Himadri Sonowal · BS-MS 2020</div>
+            <div class="article-desc">NASA's plan to return humans to the Moon: the Artemis I, II and III missions, the Deep Space Exploration System and the Lunar Gateway.</div>
+          </div>
+          <a href="articles/artemis-humans-to-the-moon-again.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Orbital Mechanics</span>
+            <h3>Lagrange Points: The Cosmic Pit-Stops</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Shaunak Padhyegurjar · BS-MS 2019</div>
+            <div class="article-desc">Where the five Lagrange points are, why L1 to L3 are unstable and L4 and L5 can be stable, and why spacecraft and Trojan asteroids gather there.</div>
+          </div>
+          <a href="articles/lagrange-points.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Large Scale Structure</span>
+            <h3>Venturing Deep into the Great Attractor</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Jyotiraditya Chatterjee · BS-MS 2020</div>
+            <div class="article-desc">The Milky Way's pull towards Centaurus: the Great Attractor, an X-ray survey through the zone of avoidance, and the bigger pull of the Shapley Supercluster.</div>
+          </div>
+          <a href="articles/venturing-deep-into-the-great-attractor.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="culture">
+          <div>
+            <span class="article-badge">Archaeoastronomy</span>
+            <h3>The Indian Sky Culture</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Hardik Kuralkar · BS-MS 2020</div>
+            <div class="article-desc">Indian sky culture: the 27 nakshatras, Indian names for familiar constellations, the Seven Sages and the story of Orion.</div>
+          </div>
+          <a href="articles/indian-sky-culture.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="missions">
+          <div>
+            <span class="article-badge">Radio Astronomy</span>
+            <h3>ARECIBO: An Epic Anecdote</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Adarsh Kumar · BS-MS 2019</div>
+            <div class="article-desc">The story of the Arecibo Observatory: pulsars, Mercury and Venus by radar, the 1974 message to the stars, and its collapse in 2020.</div>
+          </div>
+          <a href="articles/arecibo-an-epic-anecdote.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Planetary Science</span>
+            <h3>Retrograde Motion of Venus and Uranus</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Ayush Pandey · BS-MS 2020</div>
+            <div class="article-desc">Why Venus and Uranus spin backwards: giant impacts, atmospheric tides and lost moons.</div>
+          </div>
+          <a href="articles/retrograde-motion-of-venus-and-uranus.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Ice Giants</span>
+            <h3>An Interesting Theory of Uranus & Neptune</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Kartav Kesri · BS-MS 2020</div>
+            <div class="article-desc">Why Uranus and Neptune probably formed closer to the Sun and were pushed outwards by Jupiter and Saturn, and the evidence for it.</div>
+          </div>
+          <a href="articles/uranus-and-neptune-icy-gas-giants.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Black Holes</span>
+            <h3>A Story to Be Told</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Divyansh Tripathi · BS-MS 2020</div>
+            <div class="article-desc">From Einstein's field equations to the first image of a black hole: Schwarzschild, Eddington's eclipse test, Penrose, Ghez and Genzel, and the Event Horizon Telescope.</div>
+          </div>
+          <a href="articles/a-story-to-be-told.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="astrophysics">
+          <div>
+            <span class="article-badge">Stellar Evolution</span>
+            <h3>The Dimming of the Red Supergiant (Betelgeuse)</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> Abhisek Swain · BS-MS 2019</div>
+            <div class="article-desc">How Betelgeuse dimmed to a quarter of its brightness in 2019-20: giant convection cells versus a cloud of dust, and what it means for its eventual supernova.</div>
+          </div>
+          <a href="articles/dimming-of-the-red-supergiant.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="article-card" data-category="planetary">
+          <div>
+            <span class="article-badge">Planetary Evolution</span>
+            <h3>The Red Planet's Lost Atmosphere</h3>
+            <div class="article-meta"><i class="fa-solid fa-user-pen"></i> NR Kavin · BS-MS 2018</div>
+            <div class="article-desc">Why Mars lost its atmosphere: argon isotope evidence, the shutdown of its magnetic dynamo, and four ways a planet's gas escapes into space.</div>
+          </div>
+          <a href="articles/the-red-planets-lost-atmosphere.html" class="article-read-btn">
+            Read Full Article <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Submission Box -->
+      <div class="article-submit-box">
+        <h3>Have an article to showcase to the world?</h3>
+        <p>
+          We welcome original articles, observational night logs, computational tutorials, and book reviews from all IISER Bhopal students, faculty, and space enthusiasts!
+          Submit your draft to the IBAC editorial team.
+        </p>
+        <a href="mailto:ibac.official@gmail.com?subject=Article%20Submission%20for%20IBAC%20Website" class="btn-cta">
+          Submit an Article via Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer" id="contact">
+    <div class="inner-footer">
+      <div class="footer-col about-col">
+        <div class="footer-logo-wrap" style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;"><img src="images/ibac.png" alt="IBAC Logo" style="width: 34px; height: 34px; border-radius: 50%; object-fit: contain;"><h3 class="footer-heading" style="margin-bottom: 0;">IISER Bhopal Astronomy Club</h3></div>
+        <div style="font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', serif; font-size: 1.15rem; color: var(--accent-cyan); margin: 6px 0 12px; font-weight: 600; letter-spacing: 1px;">|| नासदीये स्थितो मनः ||</div>
+        <p class="footer-about-text">
+          IBAC is dedicated to fostering interest, knowledge, and scientific practice in astronomy, astrophysics, and
+          space science among students, researchers, and space enthusiasts across IISER Bhopal and beyond.
+        </p>
+        <div class="footer-social-row">
+          <a href="https://instagram.com/ibac_official" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/company/iiser-bhopal-astronomy-club-ibac/" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.youtube.com/channel/UCdkA06-HCpNFWT3ieamk9jw" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://www.facebook.com/IBACofficial" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="mailto:ibac.official@gmail.com" class="footer-social-btn" title="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://students.iiserb.ac.in/science-council/" target="_blank" rel="noopener noreferrer"
+            class="footer-social-btn" title="Science Council">
+            <i class="fa-solid fa-atom"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links-list">
+          <li><a href="index.html#top">Home</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="gallery.html">Astrophotography</a></li>
+          <li><a href="resources.html">Curated Resources Hub</a></li>
+          <li><a href="articles.html">Articles Subpage</a></li>
+          <li><a href="newsletters.html">Newsletters Subpage</a></li>
+          <li><a href="index.html#events">Events & Observations</a></li>
+          <li><a href="index.html#team">Core Committee</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">Institute Portals</div>
+        <ul class="footer-links-list">
+          <li><a href="https://www.iiserb.ac.in" target="_blank" rel="noopener noreferrer">IISER Bhopal Main</a></li>
+          <li><a href="http://phy.iiserb.ac.in" target="_blank" rel="noopener noreferrer">Department of Physics</a></li>
+          <li><a href="https://students.iiserb.ac.in/science-council/" target="_blank" rel="noopener noreferrer">Science Council</a></li>
+          <li><a href="https://students.iiserb.ac.in" target="_blank" rel="noopener noreferrer">Student Affairs Council</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-heading">Club & Observatory Location</div>
+        <p class="footer-address">
+          <strong style="color: #ffffff;"><i class="fa-solid fa-door-open" style="color: var(--accent-cyan); margin-right: 6px;"></i>Club Room:</strong><br>
+          Room 106, Above Mess-4, IISERB<br>
+          Bhopal Bypass Road, Bhauri, Bhopal - 462 066<br>
+          Madhya Pradesh, India
+        </p>
+        <p class="footer-address" style="margin-top: 10px;">
+          <strong style="color: #ffffff;"><i class="fa-solid fa-satellite-dish" style="color: var(--accent-cyan); margin-right: 6px;"></i>Observatory Facility:</strong><br>
+          Observatory Facility atop AB-1<br>
+          IISER Bhopal, Bhauri, Bhopal - 462 066<br>
+          Madhya Pradesh, India
+        </p>
+        <p class="footer-address" style="color: var(--accent-cyan); margin-top: 8px;">
+          <i class="fa-solid fa-envelope"></i> ibac.official@gmail.com
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 IISER Bhopal Astronomy Club (IBAC). All rights reserved.</p>
+      <a href="#top" class="scroll-top-btn">
+        Back to Top <i class="fa-solid fa-arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Search & Filtering Scripts -->
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+    if (mobileBtn && navMenu) {
+      mobileBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('show');
+      });
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navMenu) navMenu.classList.remove('show');
+      });
+    });
+
+    // Filtering & Search
+    const filterBtns = document.querySelectorAll('.article-filter-btn');
+    const cards = document.querySelectorAll('.article-card');
+    const searchInput = document.getElementById('articleSearch');
+
+    function applyFilterAndSearch() {
+      const activeFilter = document.querySelector('.article-filter-btn.active').getAttribute('data-filter');
+      const query = (searchInput.value || '').toLowerCase().trim();
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const text = card.textContent.toLowerCase();
+        const matchesCategory = activeFilter === 'all' || cat === activeFilter;
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilterAndSearch();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilterAndSearch);
+    }
+  </script>
+  <script src="cosmic-background.js"></script>
+</body>
+
+</html>

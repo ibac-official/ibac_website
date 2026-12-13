@@ -1,0 +1,842 @@
+/* ==========================================================================
+   IBAC NIGHT SKY & EARTH → MOON FLIGHT
+   - Still, camera-real star field on black (drawn by cosmic-background.js)
+   - Earth photo above the page (the rocket departs from its limb)
+   - Moon photo as the footer ground (the lander touches down on it)
+   - Skyroot-style scrollbar: rocket → lunar module → rover
+   Site colours live in typography.css (pale lavender + white, yellow for emphasis).
+   ========================================================================== */
+
+:root {
+  /* HR Diagram Natural Stellar Spectrum Colors */
+  --hr-o: #38bdf8; /* Class O (Deep Blue > 30,000 K) */
+  --hr-b: #93c5fd; /* Class B (Blue-White 10,000 - 30,000 K) */
+  --hr-a: #f8fafc; /* Class A (Vega Stark White 7,500 - 10,000 K) */
+  --hr-f: #fef08a; /* Class F (Warm Yellow-White 6,000 - 7,500 K) */
+  --hr-g: #facc15; /* Class G (Sun-like Solar Gold 5,000 - 6,000 K) */
+  --hr-k: #fb923c; /* Class K (Arcturus Orange 3,500 - 5,000 K) */
+  --hr-m: #f87171; /* Class M (Betelgeuse Cool Red 2,500 - 3,500 K) */
+
+  /* Pure Deep Space Palette */
+  --space-black: #000000;
+  --space-void: #020204;
+  --space-card: rgba(8, 10, 16, 0.82);
+  --space-card-border: rgba(255, 255, 255, 0.08);
+  --space-border-hover: rgba(255, 255, 255, 0.22);
+  --text-white: #ffffff;
+  --text-slate: #d9d6ea;
+  --text-muted: #a7a3c4;
+
+  /* Natural Celestial Accents (Thermal Gold & Subtle Starlight) */
+  --gold-warm: #cfc6f7;
+  --gold-amber: #cfc6f7;
+  --gold-deep: #a99ee6;
+  --starlight-glow: 0 0 12px rgba(207, 198, 247, 0.45);
+}
+
+/* The sky is painted on the page's root; the body stays transparent so it shows through */
+html {
+  background-color: #000 !important;
+}
+
+body {
+  background: transparent !important;
+  color: var(--text-slate);
+  /* clip, not hidden: hidden would make the body a scroll container and
+     stop the sticky header from sticking */
+  overflow-x: clip !important;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* Fixed star field (canvas drawn once, shifted on scroll) */
+.cosmic-universe {
+  position: fixed;
+  inset: 0;
+  z-index: -9999;
+  pointer-events: none;
+  overflow: hidden;
+  background: #000;
+}
+
+#cosmicCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. REFINED TYPOGRAPHY & ZERO NEON HALO SYSTEM
+   ========================================================================== */
+.hero-title,
+.hero-title span,
+h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  letter-spacing: 0.5px;
+}
+
+/* Article titles: solid white (a gradient fill lets the shadow muddy it) */
+.article-title {
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Pages draw on the real star field and the Earth: no painted hero skies */
+.article-hero {
+  background: transparent !important;
+}
+
+.stars-overlay {
+  display: none !important;
+}
+
+/* The club motto: one of the few places yellow is used */
+.club-slogan,
+#ii {
+  color: var(--sun) !important;
+  text-shadow: 0 0 16px rgba(252, 211, 77, 0.35) !important;
+  letter-spacing: 2px;
+  font-weight: 600;
+  transition: text-shadow 0.3s ease;
+}
+
+.club-slogan:hover,
+#ii:hover {
+  text-shadow: 0 0 24px rgba(252, 211, 77, 0.6) !important;
+}
+
+/* Clean, crisp section headers */
+.section-title,
+h2.section-title,
+.about-banner-text h2,
+.footer-heading {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+h3, h4, .mem_name, .event-top h3 {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* Badges: quiet lavender on glass */
+.hero-badge,
+.section-tag,
+.slide-badge,
+.event-tag {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--lavender) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* Modern clean card styling */
+.timeline-card,
+.event-card,
+.profile-box,
+.equip-card,
+.resources-spotlight-box,
+.history-card-box,
+.about-banner-box,
+.event-subscribe-card,
+.facility-box,
+.research-domain-card,
+.highlight-card {
+  background: var(--space-card) !important;
+  border: 1px solid var(--space-card-border) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8) !important;
+}
+
+.timeline-card:hover,
+.event-card:hover,
+.profile-box:hover,
+.equip-card:hover,
+.facility-box:hover,
+.research-domain-card:hover {
+  border-color: var(--space-border-hover) !important;
+}
+
+/* ==========================================================================
+   3. EARTH ABOVE THE PAGE (images/earth-limb-*.webp, NASA Blue Marble 2012)
+   An arc of the Earth's disk with its atmosphere, transparent outside it;
+   cosmic-background.js lines the limb up with the rocket on the right edge.
+   The header is clear glass over it.
+   ========================================================================== */
+.site-header {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.site-header .nav-link,
+.site-header .nav-menu a,
+.site-header .brand-title,
+.site-header .brand-subtitle {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Once the page scrolls, the sticky header turns to dark glass so the
+   navigation stays readable over the content passing beneath it. */
+html body .site-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html body .site-header.is-scrolled {
+  background: rgba(3, 3, 8, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 1px 0 rgba(var(--lavender-rgb, 207, 198, 247), 0.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+   SITE HEADER - one look on every page (each page's inline styles differ;
+   these rules win over them)
+   -------------------------------------------------------------------------- */
+html body .site-header .nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+html body .site-header .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+html body .site-header .brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+html body .site-header .brand-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html body .site-header .brand-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+html body .site-header .brand-subtitle {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4cff0;
+}
+
+@media (min-width: 993px) {
+  html body .site-header .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html body .site-header .nav-menu a {
+  position: relative;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ebe8f8;
+  text-decoration: none;
+  background: none;
+  border-radius: 0;
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+
+html body .site-header .nav-menu a:hover,
+html body .site-header .nav-menu a.active {
+  color: #ffffff;
+  background: none;
+}
+
+html body .site-header .nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: auto;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lavender, #cfc6f7);
+  box-shadow: 0 0 8px rgba(207, 198, 247, 0.7);
+  transition: width 0.25s ease;
+}
+
+html body .site-header .nav-menu a:hover::after,
+html body .site-header .nav-menu a.active::after {
+  width: 100%;
+}
+
+html body .site-header .mobile-menu-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (min-width: 993px) {
+  html body .site-header .mobile-menu-btn { display: none; }
+}
+
+@media (max-width: 992px) {
+  html body .site-header .mobile-menu-btn { display: block; }
+
+  html body .site-header .nav-menu {
+    position: fixed;
+    top: 68px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 68px);
+    margin: 0;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    background: rgba(3, 3, 8, 0.97);
+    transition: left 0.35s ease;
+  }
+
+  html body .site-header .nav-menu.show { left: 0; }
+
+  html body .site-header .nav-menu a { font-size: 1.1rem; }
+}
+
+@media (max-width: 600px) {
+  html body .site-header .nav-container { padding: 10px 16px; }
+  html body .site-header .brand-logo-img { width: 34px; height: 34px; }
+  html body .site-header .brand-title { font-size: 1.05rem; }
+  html body .site-header .brand-subtitle { font-size: 0.62rem; letter-spacing: 0.08em; }
+}
+
+.earth-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Shade behind the navigation so its text reads over clouds */
+.earth-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+.earth-backdrop-img {
+  position: absolute;
+  max-width: none;
+  will-change: transform;
+  user-select: none;
+}
+
+/* ==========================================================================
+   4. MOON GROUND FOOTER (images/moon_footer.jpg)
+   The horizon and the Earth in the lunar sky show at the top; the lander
+   touches down on the plain near the bottom.
+   ========================================================================== */
+.footer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: transparent !important;
+  color: #ffffff;
+  padding: 80px 20px 30px !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.42) 100%),
+    url('images/moon_footer.jpg') center 22% / cover no-repeat;
+  /* the photo's black sky dissolves into the star field */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px);
+          mask-image: linear-gradient(180deg, transparent 0, #000 140px);
+  pointer-events: none;
+}
+
+.footer p,
+.footer a,
+.footer li,
+.footer .footer-heading {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.footer p,
+.footer li,
+.footer .footer-address,
+.footer .footer-links-list a {
+  color: #ece9f7 !important;
+}
+
+.footer .footer-bottom p {
+  color: #dedbee !important;
+}
+
+/* ==========================================================================
+   5. SKYROOT-STYLE EARTH → MOON SCROLLBAR — REAL PHOTOGRAPHY
+   - Launches from the Earth header, lands on the Moon footer
+   - Rides the right edge: only the left half of the vehicle is in view
+   - Saturn V photo sliced at its stage joints (nose toward the Moon)
+   - Apollo LM touches down, the Lunar Roving Vehicle drives out
+   - No track line, no altitude numbers
+   Imagery: public-domain NASA photographs (images/flight/CREDITS.txt)
+   ========================================================================== */
+
+/* The flight corridor replaces the native scrollbar (wheel, keys & touch still scroll) */
+html.has-flight-scrollbar {
+  scrollbar-width: none;
+}
+
+html.has-flight-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.flight-corridor {
+  --veh-h: 300px;             /* full Saturn V stack height */
+  --lm-w: 120px;
+  --rover-w: 92px;
+  --rover-drive-x: -190px;    /* the rover drives left after touchdown… */
+  --rover-drive-y: 28px;      /* …and toward the camera, growing as it comes closer */
+  --land-lift: 86px;          /* touchdown point above the bottom of the screen: on the plain, not the screen edge */
+  --corridor-w: 60px;
+  position: fixed;
+  top: 80px;                  /* set from JS: the bottom edge of the Earth header */
+  bottom: 6px;
+  right: calc(var(--corridor-w) / -2);   /* centred on the screen edge: left half in view */
+  width: var(--corridor-w);
+  z-index: 9998;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.4s ease;
+}
+
+.flight-corridor.is-idle {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.flight-corridor img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.flight-track {
+  position: absolute;
+  inset: 0;
+}
+
+.flight-vehicle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--veh-h);
+  aspect-ratio: 77 / 420;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+}
+
+.flight-corridor.is-dragging .flight-vehicle {
+  cursor: grabbing;
+}
+
+/* Stack is drawn nose-up and flipped so it flies nose-first toward the Moon */
+.fv-stack {
+  position: absolute;
+  inset: 0;
+  transform: rotate(180deg);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+}
+
+.fv-piece {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  object-fit: fill;
+  will-change: transform, opacity;
+}
+
+.fv-sla-left {
+  width: 49.35%;
+  transform-origin: 0% 100%;
+}
+
+.fv-sla-right {
+  left: 49.35%;
+  width: 50.65%;
+  transform-origin: 100% 100%;
+}
+
+/* Real F-1 plume from the Apollo 11 launch photograph */
+.fv-plume {
+  position: absolute;
+  top: 98.5%;
+  left: 50%;
+  width: 96%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 0%;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 48% 100% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.85) 45%, transparent 100%);
+          mask-image: radial-gradient(ellipse 48% 100% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.85) 45%, transparent 100%);
+  animation: fvPlume 0.14s infinite alternate ease-in-out;
+}
+
+@keyframes fvPlume {
+  from { transform: translateX(-50%) scale(0.96, 0.94); filter: brightness(0.95); }
+  to   { transform: translateX(-50%) scale(1.03, 1.05); filter: brightness(1.1); }
+}
+
+/* Hydrogen (J-2) engines: a faint blue-white glow, as in real vacuum burns */
+.fv-glow {
+  position: absolute;
+  left: 50%;
+  width: 70%;
+  height: 12%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(235, 242, 255, 0.95) 0%, rgba(170, 196, 255, 0.45) 35%, rgba(150, 180, 255, 0) 72%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+/* Apollo Lunar Module "Eagle" */
+.fv-lm {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--lm-w);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  visibility: hidden;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.9));
+  will-change: transform, opacity;
+}
+
+.fv-lm img {
+  width: 100%;
+  height: auto;
+}
+
+.fv-lm-glow {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  width: 34%;
+  height: 46%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(253, 230, 138, 0.6) 30%, rgba(249, 115, 22, 0) 75%);
+  opacity: 0;
+  pointer-events: none;
+  animation: fvBrake 0.12s infinite alternate ease-in-out;
+}
+
+@keyframes fvBrake {
+  from { transform: translateX(-50%) scaleY(0.85); }
+  to   { transform: translateX(-50%) scaleY(1.1); }
+}
+
+/* ---- Touchdown on the Moon: shadow, dust, then the rover drives out ---- */
+.flight-ground {
+  position: absolute;
+  left: 50%;
+  bottom: var(--land-lift);
+  width: 0;
+  height: 0;
+}
+
+/* Sun from the left in the footer photo: shadows fall to the right */
+.flight-shadow {
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  width: calc(var(--lm-w) * 1.05);
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0) 72%);
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.flight-dust {
+  position: absolute;
+  bottom: -10px;
+  left: -85px;
+  width: 170px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(214, 212, 220, 0.55) 0%, rgba(214, 212, 220, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flight-rover {
+  position: absolute;
+  bottom: -2px;
+  left: calc(var(--rover-w) / -2);
+  width: var(--rover-w);
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transform: translate(0, 0) scale(0.55);
+  transition: transform 0.45s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Contact shadow on the regolith (sun from the left, so it falls right) */
+.flight-rover::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: -10%;
+  bottom: -5px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 0) 75%);
+  z-index: -1;
+}
+
+/* The photo faces right; mirror it so it drives off to the left */
+.flight-rover img {
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.flight-corridor.is-landed .flight-dust {
+  animation: flightDust 1.4s ease-out forwards;
+}
+
+.flight-corridor.is-landed .flight-rover {
+  opacity: 1;
+  transform: translate(var(--rover-drive-x), var(--rover-drive-y)) scale(1);
+  transition: transform 3.4s cubic-bezier(0.45, 0, 0.25, 1) 0.9s, opacity 0.6s ease 0.8s;
+}
+
+@keyframes flightDust {
+  0%   { opacity: 0;   transform: scale(0.3); }
+  25%  { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.8, 1.3); }
+}
+
+/* Keep the footer's bottom row clear of the landing site */
+html.has-flight-scrollbar .footer-bottom {
+  padding-right: 260px;
+}
+
+@media (max-width: 900px) {
+  .flight-corridor {
+    --veh-h: 180px;
+    --lm-w: 68px;
+    --rover-w: 56px;
+    --rover-drive-x: -104px;
+    --rover-drive-y: 16px;
+    --land-lift: 52px;
+    --corridor-w: 36px;
+  }
+
+  html.has-flight-scrollbar .footer-bottom {
+    padding-right: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-plume,
+  .fv-lm-glow,
+  .flight-corridor.is-landed .flight-dust {
+    animation: none;
+  }
+
+  .flight-corridor.is-landed .flight-rover {
+    transition-duration: 0.01s;
+  }
+}
+
+/* ==========================================================================
+   6. RESOURCES HYPERLINK SHOWCASE BOX (Wedged between Gallery and Events)
+   ========================================================================== */
+.resources-hyperlink-box {
+  background: var(--space-card);
+  border: 1px solid var(--space-card-border);
+  border-radius: 16px;
+  padding: 40px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+}
+
+.resources-hyperlink-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.resources-hyperlink-header .section-title {
+  margin: 8px 0;
+}
+
+.resources-hyperlink-header .section-subtitle {
+  text-align: left;
+  margin: 0;
+  max-width: 720px;
+}
+
+.resources-main-btn {
+  white-space: nowrap;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+}
+
+.resources-subpages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.resource-subpage-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: var(--transition);
+}
+
+.resource-subpage-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+.subpage-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--gold-warm);
+}
+
+.subpage-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.subpage-badge {
+  font-family: 'Orbitron', 'Saira', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--gold-warm);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.subpage-info h3 {
+  font-family: 'Saira', sans-serif;
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.subpage-info p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  flex-grow: 1;
+}
+
+.subpage-link-label {
+  font-family: 'Saira', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease;
+}
+
+.resource-subpage-card:hover .subpage-link-label {
+  color: var(--gold-warm);
+}
+
+.resource-subpage-card:hover .subpage-link-label i {
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .resources-hyperlink-box {
+    padding: 24px;
+  }
+}
